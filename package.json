@@ -6,7 +6,7 @@
   "engines": {
     "node": ">=20.9"
   },
-  "homepage": "https://ikercordova.github.io/diagnostico-vantia",
+  "homepage": "https://ikercordova.github.io/VANTIAFORUMULARIO",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

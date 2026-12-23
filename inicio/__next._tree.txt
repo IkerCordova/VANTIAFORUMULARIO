@@ -1,5 +1,0 @@
-:HL["/diagnostico-vantia/inicio/_next/static/chunks/2d8ri_32l5m-7.css","style"]
-:HL["/diagnostico-vantia/inicio/_next/static/media/archivo_expandida-s.p.0rredwb2c9ygi.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/diagnostico-vantia/inicio/_next/static/media/geist-s.p.20f3xrkj613ah.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"MppumCLaXNgOJL9EDe6_y","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

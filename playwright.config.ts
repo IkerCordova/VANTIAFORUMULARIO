@@ -28,7 +28,7 @@ export default defineConfig({
   ],
   webServer: [
     { command: "node pruebas/e2e/resend-falso.mjs", url: "http://127.0.0.1:4010/recibidos", reuseExistingServer: true },
-    // Lo que publica GitHub Pages: la carpeta inicio/ que arma `npm run pages`.
+    // Lo que publica GitHub Pages: la carpeta formulario/ que arma `npm run pages`.
     { command: "node pruebas/e2e/pages-falso.mjs", url: `http://127.0.0.1:4020${new URL(homepage).pathname}/`, reuseExistingServer: true },
     // La versión de producción, no la de desarrollo: es la que verán los prospectos.
     { command: "npx next build && npx next start -p 3000", url: "http://127.0.0.1:3000", reuseExistingServer: true, timeout: 180_000 },

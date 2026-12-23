@@ -1,4 +1,0 @@
-:HL["/diagnostico-vantia/inicio/_next/static/chunks/2d8ri_32l5m-7.css","style"]
-2:[["children",{"s":"__PAGE__","h":160}]]
-1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"MppumCLaXNgOJL9EDe6_y","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

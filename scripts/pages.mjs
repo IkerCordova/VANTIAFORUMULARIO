@@ -1,5 +1,5 @@
 /**
- * Arma la versión para GitHub Pages en la carpeta inicio/:  npm run pages
+ * Arma la versión para GitHub Pages en la carpeta formulario/:  npm run pages
  *
  * Pages solo sirve archivos, así que esta versión no lleva panel ni base de
  * datos: al terminar, el formulario abre WhatsApp con las respuestas escritas.
@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 
 const raiz = fileURLToPath(new URL("..", import.meta.url));
 const { homepage } = JSON.parse(readFileSync(join(raiz, "package.json"), "utf8"));
-const CARPETA = "inicio";
+const CARPETA = "formulario";
 const sitio = `${homepage.replace(/\/$/, "")}/${CARPETA}`;
 
 // Se compila una copia, para no mover ni un archivo del proyecto.
