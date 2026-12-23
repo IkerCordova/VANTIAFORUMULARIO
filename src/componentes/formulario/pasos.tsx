@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Controller, useFormContext, useWatch } from "react-hook-form";
 import { AnimatePresence, m } from "framer-motion";
 import { ArrowUpRight, Plus, X } from "lucide-react";
@@ -361,7 +362,7 @@ function PasoContacto() {
           </span>
           <span className="text-[15px] leading-normal text-gris-600">
             Autorizo a {MARCA.nombre} a tratar mis datos personales y a contactarme por correo, llamada o WhatsApp para dar seguimiento a esta solicitud, conforme a su{" "}
-            <a href="/privacidad" target="_blank" className="enlace inline-flex items-center gap-0.5 text-tinta">aviso de privacidad<ArrowUpRight size={14} aria-hidden /><span className="sr-only"> (se abre en otra pestaña)</span></a>.
+            <Link href="/privacidad" target="_blank" prefetch={false} className="enlace inline-flex items-center gap-0.5 text-tinta">aviso de privacidad<ArrowUpRight size={14} aria-hidden /><span className="sr-only"> (se abre en otra pestaña)</span></Link>.
           </span>
         </label>
         {errors.consentimiento && <p role="alert" className="pl-10 pt-1 text-[15px] text-alerta">{errors.consentimiento.message}</p>}

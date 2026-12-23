@@ -6,6 +6,8 @@ export const MARCA = {
   /** Precio inicial de los proyectos web, en MXN. */
   precioInicial: "$4,999 MXN",
   tiempoFormulario: "3-5 minutos",
+  /** En la versión de solo WhatsApp. En la completa se cambia desde el panel, en Ajustes. */
+  tiempoRespuesta: "máximo 24 horas",
   /** Zona horaria con la que se muestran las fechas en el panel. */
   zonaHoraria: "America/Mazatlan",
 } as const;
@@ -30,6 +32,12 @@ export const FINAL = {
   titulo: "Tu proyecto comienza aquí.",
   texto:
     "Hemos recibido tu información. Nuestro equipo analizará los detalles de tu proyecto para preparar una propuesta alineada con tus objetivos.",
+} as const;
+
+/** Final de la versión de solo WhatsApp: la solicitud llega cuando el prospecto envía el mensaje. */
+export const FINAL_WHATSAPP = {
+  titulo: "Toca enviar en WhatsApp.",
+  texto: "tus respuestas ya están escritas en un mensaje para VANTIA. Nos llegan en cuanto lo envías, y con ellas preparamos tu propuesta.",
 } as const;
 
 /**

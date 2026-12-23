@@ -11,14 +11,21 @@ import { TIPOS, etiquetaDe } from "@/contenido/catalogos";
 import { borrarBorrador, guardarBorrador } from "@/lib/borrador";
 import { cn } from "@/lib/cn";
 import { esquemaRespuestas, type Respuestas } from "@/lib/esquema";
-import { construirResumen, resumenEnTexto } from "@/lib/resumen";
+import { mensajesDeSolicitud } from "@/lib/mensajes";
+import { SOLO_WHATSAPP } from "@/lib/modo";
 import { enlaceWhatsApp } from "@/lib/telefono";
 import { Firma, Logo } from "@/componentes/marca/Logo";
 import { useCortina } from "./Cortina";
 import { Navegacion } from "./navegacion";
 import { PASOS, indiceDe } from "./pasos";
 
-export type Enviada = { folio: string; tiempoRespuesta: string; nombre: string };
+export type Enviada = {
+  nombre: string;
+  tiempoRespuesta: string;
+  folio: string;
+  /** Solo en la versión de WhatsApp: lo que el prospecto tiene que enviar. */
+  mensajes?: string[];
+};
 
 /** Marca que se guarda en el historial del navegador para que "atrás" regrese un paso. */
 type Marca = { vantiaPaso?: string; vantiaDesde?: string };
@@ -186,6 +193,13 @@ export default function Formulario({
   const enviar = async (datos: Respuestas) => {
     if (enviando.current) return;
     enviando.current = true;
+    if (SOLO_WHATSAPP) {
+      // El borrador se queda: no hay forma de saber si el mensaje de verdad se envió.
+      const mensajes = mensajesDeSolicitud(datos);
+      window.open(enlaceWhatsApp(MARCA.whatsapp, mensajes[0]), "_blank", "noopener");
+      alEnviar({ nombre: datos.nombre, tiempoRespuesta: MARCA.tiempoRespuesta, folio: "", mensajes });
+      return;
+    }
     setEnvio({ fase: "enviando" });
     const fallo = (mensaje: string) => {
       enviando.current = false;
@@ -264,17 +278,24 @@ export default function Formulario({
                   <label>No llenar<input ref={trampa} type="text" name="vantia_confirmar" tabIndex={-1} autoComplete="off" /></label>
                 </div>
 
+                {SOLO_WHATSAPP && ultimo && (
+                  <p className="mt-9 max-w-[52ch] text-[15px] text-gris-600">Se abrirá WhatsApp con todas tus respuestas ya escritas. Solo tendrás que tocar enviar.</p>
+                )}
+
                 {envio.fase === "error" && (
                   <div role="alert" className="hoja mt-9 border border-alerta px-5 py-5">
                     <p className="font-medium text-alerta">Tu solicitud todavía no se envía</p>
                     <p className="mt-1 text-[15px] text-gris-600">{envio.mensaje}</p>
-                    <a
-                      className="enlace mt-3 inline-flex min-h-11 items-center gap-2 text-[15px] font-medium"
-                      target="_blank" rel="noopener"
-                      href={enlaceWhatsApp(MARCA.whatsapp, `Hola, quiero solicitar una propuesta web.\n\n${resumenEnTexto(construirResumen(respuestas))}`.slice(0, 3500))}
-                    >
-                      <MessageCircle size={17} strokeWidth={1.75} aria-hidden /> Enviar mis respuestas por WhatsApp
-                    </a>
+                    {mensajesDeSolicitud(respuestas).map((mensaje, n, todos) => (
+                      <a
+                        key={n}
+                        className="enlace mr-6 mt-3 inline-flex min-h-11 items-center gap-2 text-[15px] font-medium"
+                        target="_blank" rel="noopener"
+                        href={enlaceWhatsApp(MARCA.whatsapp, mensaje)}
+                      >
+                        <MessageCircle size={17} strokeWidth={1.75} aria-hidden /> Enviar mis respuestas por WhatsApp{todos.length > 1 && ` (${n + 1} de ${todos.length})`}
+                      </a>
+                    ))}
                   </div>
                 )}
               </div>
@@ -290,7 +311,7 @@ export default function Formulario({
                   {envio.fase === "enviando" ? (
                     <><LoaderCircle size={19} className="girando" aria-hidden /> Enviando…</>
                   ) : ultimo ? (
-                    envio.fase === "error" ? <><RotateCw size={18} strokeWidth={1.75} aria-hidden /> Intentar de nuevo</> : <>Enviar solicitud <ArrowRight size={19} strokeWidth={1.75} aria-hidden /></>
+                    envio.fase === "error" ? <><RotateCw size={18} strokeWidth={1.75} aria-hidden /> Intentar de nuevo</> : SOLO_WHATSAPP ? <><MessageCircle size={18} strokeWidth={1.75} aria-hidden /> Enviar por WhatsApp</> : <>Enviar solicitud <ArrowRight size={19} strokeWidth={1.75} aria-hidden /></>
                   ) : regreso ? (
                     "Guardar y volver al envío"
                   ) : (

@@ -1,8 +1,7 @@
 import { BLOQUES, PREGUNTA_LIBRE } from "@/contenido/adaptativas";
-import { PRESUPUESTOS } from "@/contenido/catalogos";
 import { NICHOS } from "@/contenido/nichos";
 import { ejemplo } from "../ejemplo";
-import { abrir, abrirEn, db, elegir, enPaso, expect, siguiente, sinDesborde, test, unico } from "./ayuda";
+import { abrir, abrirEn, contestarTodo, db, elegir, enPaso, expect, siguiente, sinDesborde, test, unico } from "./ayuda";
 
 test("recorrido completo: cada respuesta llega a Supabase @movil", async ({ page }) => {
   const negocio = unico("La Casona");
@@ -12,58 +11,7 @@ test("recorrido completo: cada respuesta llega a Supabase @movil", async ({ page
   await sinDesborde(page);
   await page.getByRole("button", { name: "Comenzar mi propuesta" }).click();
 
-  const pasar = async (paso: string) => { await sinDesborde(page); await siguiente(page); await enPaso(page, paso); };
-  await enPaso(page, "nombre");
-  await page.getByLabel("Nombre de tu negocio").fill(negocio);
-  await pasar("giro");
-  await page.getByLabel("A qué se dedica").fill("Restaurante de mariscos");
-  await pasar("lugar");
-  await page.getByLabel("Ciudad").fill("Tepic");
-  await elegir(page, "Sí, ya está establecido");
-  await pasar("descripcion");
-  await page.getByLabel("Qué haces").fill("Mariscos frescos y cocina nayarita.\nDesde 1998.");
-  await elegir(page, "Instagram");
-  await elegir(page, "Google Maps");
-  await page.getByLabel("Compártenos").fill("@lacasona");
-  await pasar("tipos");
-  await elegir(page, "Página web corporativa");
-  await elegir(page, "Tienda online / E-commerce");
-  await pasar("objetivos");
-  await elegir(page, "Conseguir más clientes");
-  await elegir(page, "Otro");
-  await page.getByLabel("¿Qué más te gustaría").fill("Contratar personal");
-  await pasar("funcionalidades");
-  await elegir(page, "Integración con WhatsApp");
-  await elegir(page, "Pagos en línea");
-  await page.getByLabel("Describe qué").fill("Que aparten mesa desde su teléfono.");
-  await pasar("detalles");
-  // Restaurante y tienda en línea: aparecen los dos bloques de preguntas.
-  await elegir(page, "A domicilio");
-  await elegir(page, "Reparto propio");
-  await elegir(page, "Transferencia");
-  await pasar("referencias");
-  await page.getByLabel("Página de referencia 1").fill("apple.com");
-  await page.getByRole("button", { name: "Agregar otra página" }).click();
-  await page.getByLabel("Página de referencia 2").fill("https://stripe.com/mx");
-  await elegir(page, "Elegante y exclusivo");
-  await pasar("material");
-  await elegir(page, "Tengo algunas cosas");
-  await page.getByLabel("¿Hay algo que definitivamente").fill("El azul de nuestra fachada.");
-  await pasar("nivel");
-  await elegir(page, "Intermedio");
-  await pasar("presupuesto");
-  await expect(page.locator("[data-paso] fieldset label")).toHaveText(PRESUPUESTOS.map((p) => p.etiqueta));
-  await elegir(page, "$10,000 – $20,000 MXN");
-  await pasar("plazo");
-  await elegir(page, "En 1-2 meses");
-  await pasar("contacto");
-  await expect(page.getByLabel("Nombre del negocio")).toHaveValue(negocio);
-  await page.getByLabel("Nombre completo").fill("Ana Pérez Ruiz");
-  await page.getByLabel("Correo electrónico").fill("Ana@LaCasona.mx");
-  await page.getByLabel("Número de WhatsApp").fill("311 123 4567");
-  await elegir(page, "Por la tarde");
-  await page.getByText("Autorizo a VANTIA").click({ position: { x: 5, y: 5 } });
-  await sinDesborde(page);
+  await contestarTodo(page, negocio);
   await page.getByRole("button", { name: "Enviar solicitud" }).click();
 
   await expect(page.getByRole("heading", { name: "Tu proyecto comienza aquí." })).toBeVisible();

@@ -1,10 +1,9 @@
 import { createHash, createHmac } from "node:crypto";
 import { after } from "next/server";
-import { limpiarAdaptativas } from "@/contenido/adaptativas";
 import { PRIVACIDAD } from "@/contenido/marca";
 import { paisDe } from "@/contenido/paises";
-import { esquemaEnvio, type Respuestas } from "@/lib/esquema";
-import { normalizarUrl } from "@/lib/enlaces";
+import { esquemaEnvio } from "@/lib/esquema";
+import { limpiar } from "@/lib/limpiar";
 import { construirResumen } from "@/lib/resumen";
 import { aInternacional } from "@/lib/telefono";
 import { avisar } from "@/servidor/avisos";
@@ -45,16 +44,7 @@ export async function POST(req: Request) {
     return error(503, "El envío no está disponible en este momento. Mándanos tus respuestas por WhatsApp y te atendemos enseguida.");
   }
 
-  // Lo que se guarda: sin espacios de más, con ligas completas y solo con
-  // respuestas adaptativas que correspondan a este negocio.
-  const r: Respuestas = {
-    ...v.data.respuestas,
-    referencias: v.data.respuestas.referencias.map(normalizarUrl).filter((u) => u !== null),
-    adaptativas: limpiarAdaptativas(v.data.respuestas.nicho, v.data.respuestas.tipos, v.data.respuestas.adaptativas),
-    objetivoOtro: v.data.respuestas.objetivos.includes("otro") ? v.data.respuestas.objetivoOtro : "",
-    enlaces: v.data.respuestas.presencia.includes("ninguna") ? "" : v.data.respuestas.enlaces,
-    correo: v.data.respuestas.correo.toLowerCase(),
-  };
+  const r = limpiar(v.data.respuestas);
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "desconocida";
   const db = clienteServidor();

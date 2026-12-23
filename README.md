@@ -7,7 +7,27 @@ Formulario por etapas para prospectos, con preguntas que cambian según el negoc
 
 Next.js 16, TypeScript, Tailwind CSS 4, Framer Motion, React Hook Form, Zod, Supabase y Resend.
 
-> No funciona en GitHub Pages: guarda datos y valida sesiones en un servidor. Necesita Vercel u otro hosting con Node.js 20.9 o posterior.
+## Dos versiones del mismo formulario
+
+| | GitHub Pages (ya publicada) | Completa |
+|---|---|---|
+| Dirección | [ikercordova.github.io/VANTIAFORUMULARIO](https://ikercordova.github.io/VANTIAFORUMULARIO/) | Tu dominio |
+| Cómo llega la solicitud | Mensaje de WhatsApp con todas las respuestas, que envía el prospecto | Se guarda en Supabase y avisa por correo |
+| Panel, folio, estados, notas y CSV | No | Sí, en `/admin` |
+| Necesita | Nada | Supabase y un hosting con Node.js 20.9 o posterior, como Vercel |
+
+GitHub Pages solo sirve archivos: no puede guardar datos ni proteger un panel. Los pasos de abajo ponen en línea la versión completa.
+
+### Actualizar la versión de GitHub Pages
+
+`index.html` y `formulario/` se generan; no se editan a mano. Después de cambiar textos o preguntas:
+
+```
+npm install
+npm run pages
+```
+
+y sube los cambios a `main`. Si cambias el nombre del repositorio, cambia también `homepage` en `package.json` y la dirección en `playwright.config.ts` y `pruebas/e2e/pages.spec.ts` antes de ejecutarlo: la dirección anterior deja de funcionar.
 
 ## Ponerlo en línea
 
@@ -69,7 +89,7 @@ Cada solicitud nueva manda un resumen con el enlace a su ficha. Sin Resend todo 
 | Opciones (tipos de página, presupuestos, plazos…) | `src/contenido/catalogos.ts` |
 | Giros y las palabras con las que se reconocen | `src/contenido/nichos.ts` |
 | Preguntas según el giro o el tipo de página | `src/contenido/adaptativas.ts` |
-| Tiempo de respuesta y correos de aviso | En el panel, **Ajustes** |
+| Tiempo de respuesta y correos de aviso | En el panel, **Ajustes** (en la versión de GitHub Pages, `src/contenido/marca.ts`) |
 | Imagen al compartir por WhatsApp | `public/og.png` (1200 × 630) |
 
 El formulario, la validación del servidor, el correo, el panel y el CSV leen de los mismos archivos. Los `valor` e `id` ya publicados no se cambian, porque están guardados en las solicitudes; las etiquetas sí. Cada solicitud conserva además sus preguntas y respuestas tal como se leyeron ese día.
@@ -113,6 +133,7 @@ src/servidor/      Supabase, sesión, consultas y avisos (nunca llega al navegad
 src/componentes/   Logo, entrada, formulario y panel
 src/app/           Rutas públicas, /admin y /api
 supabase/          Migración SQL y pruebas de permisos
+formulario/        Versión de GitHub Pages, generada por `npm run pages`
 ```
 
 ## Logotipo y tipografías

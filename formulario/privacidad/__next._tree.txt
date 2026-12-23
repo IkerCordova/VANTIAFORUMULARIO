@@ -1,0 +1,6 @@
+:HL["/VANTIAFORUMULARIO/formulario/_next/static/chunks/2d8ri_32l5m-7.css","style"]
+:HL["/VANTIAFORUMULARIO/formulario/_next/static/media/archivo_expandida-s.p.0rredwb2c9ygi.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/VANTIAFORUMULARIO/formulario/_next/static/media/geist-s.p.20f3xrkj613ah.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"privacidad","h":96,"c":"$Q2"}]]
+0:{"b":"_GQYELPtZWXYWclSozclm","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

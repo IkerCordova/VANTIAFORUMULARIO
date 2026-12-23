@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Firma } from "@/componentes/marca/Logo";
 import { MARCA, PRIVACIDAD as P } from "@/contenido/marca";
+import { SOLO_WHATSAPP } from "@/lib/modo";
 import { enlaceWhatsApp, legible } from "@/lib/telefono";
 
 export const metadata: Metadata = { title: "Aviso de privacidad" };
@@ -16,8 +17,10 @@ export default function Privacidad() {
     ["Quién es responsable de tus datos", <>{P.responsable}{P.domicilio && `, con domicilio en ${P.domicilio},`} es responsable del uso y la protección de los datos personales que compartes en este sitio. Contacto: {contacto}.</>],
     ["Qué datos pedimos", "Tu nombre, el nombre de tu negocio, correo electrónico, número de WhatsApp, país, ciudad y horario de contacto, además de la información que nos cuentes sobre tu negocio y tu proyecto. No pedimos datos sensibles; te pedimos no incluirlos en tus respuestas."],
     ["Para qué los usamos", "Para analizar tu solicitud, preparar tu propuesta y contactarte por correo, llamada o WhatsApp para darle seguimiento. No los vendemos ni los usamos para fines distintos sin pedirte permiso."],
-    ["Con quién se comparten", "Los guardamos con proveedores de tecnología que nos prestan el servicio de hospedaje del sitio, base de datos y envío de correos. Solo pueden usarlos para prestarnos ese servicio."],
-    ["Qué se guarda en tu navegador", "Mientras contestas, tus respuestas se guardan en tu propio dispositivo para que no las pierdas. Se borran cuando envías la solicitud o después de 7 días. No usamos cookies de publicidad ni de rastreo."],
+    ["Con quién se comparten", SOLO_WHATSAPP
+      ? "Este sitio no guarda tus respuestas en ningún servidor: nos llegan en el mensaje de WhatsApp que tú envías, y WhatsApp lo trata conforme a su propio aviso de privacidad. El sitio está alojado en GitHub, que puede registrar datos técnicos de tu visita, como tu dirección IP."
+      : "Los guardamos con proveedores de tecnología que nos prestan el servicio de hospedaje del sitio, base de datos y envío de correos. Solo pueden usarlos para prestarnos ese servicio."],
+    ["Qué se guarda en tu navegador", `Mientras contestas, tus respuestas se guardan en tu propio dispositivo para que no las pierdas. ${SOLO_WHATSAPP ? "Se borran después de 7 días sin cambios o cuando eliges empezar de nuevo." : "Se borran cuando envías la solicitud o después de 7 días."} No usamos cookies de publicidad ni de rastreo.`],
     ["Cuáles son tus derechos", <>Puedes pedirnos acceder a tus datos, corregirlos, eliminarlos u oponerte a su uso, y retirar tu consentimiento en cualquier momento. Escríbenos a {contacto} con tu nombre y tu petición.</>],
     ["Cambios a este aviso", "Si cambiamos este aviso, publicaremos la nueva versión en esta página."],
   ];
