@@ -11,7 +11,7 @@ Next.js 16, TypeScript, Tailwind CSS 4, Framer Motion, React Hook Form, Zod, Sup
 
 | | GitHub Pages (ya publicada) | Completa |
 |---|---|---|
-| Dirección | [ikercordova.github.io/VANTIAFORUMULARIO](https://ikercordova.github.io/VANTIAFORUMULARIO/) | Tu dominio |
+| Dirección | [ikercordova.github.io/diagnostico-vantia](https://ikercordova.github.io/diagnostico-vantia/) | Tu dominio |
 | Cómo llega la solicitud | Mensaje de WhatsApp con todas las respuestas, que envía el prospecto | Se guarda en Supabase y avisa por correo |
 | Panel, folio, estados, notas y CSV | No | Sí, en `/admin` |
 | Necesita | Nada | Supabase y un hosting con Node.js 20.9 o posterior, como Vercel |
@@ -20,14 +20,14 @@ GitHub Pages solo sirve archivos: no puede guardar datos ni proteger un panel. L
 
 ### Actualizar la versión de GitHub Pages
 
-`index.html` y `formulario/` se generan; no se editan a mano. Después de cambiar textos o preguntas:
+`index.html` e `inicio/` se generan; no se editan a mano. Después de cambiar textos o preguntas:
 
 ```
 npm install
 npm run pages
 ```
 
-y sube los cambios a `main`. Si cambias el nombre del repositorio, cambia también `homepage` en `package.json` y la dirección en `playwright.config.ts` y `pruebas/e2e/pages.spec.ts` antes de ejecutarlo: la dirección anterior deja de funcionar.
+y sube los cambios a `main`. Si cambias el nombre del repositorio, cambia también `homepage` en `package.json` antes de ejecutarlo: la dirección anterior deja de funcionar.
 
 ## Ponerlo en línea
 
@@ -133,7 +133,7 @@ src/servidor/      Supabase, sesión, consultas y avisos (nunca llega al navegad
 src/componentes/   Logo, entrada, formulario y panel
 src/app/           Rutas públicas, /admin y /api
 supabase/          Migración SQL y pruebas de permisos
-formulario/        Versión de GitHub Pages, generada por `npm run pages`
+inicio/            Versión de GitHub Pages, generada por `npm run pages`
 ```
 
 ## Logotipo y tipografías

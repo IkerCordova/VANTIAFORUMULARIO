@@ -1,9 +1,10 @@
 import type { Page } from "@playwright/test";
+import { homepage } from "../../package.json";
 import { mensajesDeSolicitud } from "@/lib/mensajes";
 import { ejemplo } from "../ejemplo";
 import { abrir, abrirEn, contestarTodo, expect, sinDesborde, test } from "./ayuda";
 
-const SITIO = "http://127.0.0.1:4020/VANTIAFORUMULARIO/";
+const SITIO = `http://127.0.0.1:4020${new URL(homepage).pathname}/`;
 
 /** Ninguna prueba sale a WhatsApp: se contesta aquí mismo con una página vacía. */
 const sinSalir = (page: Page) =>
@@ -20,7 +21,7 @@ test("GitHub Pages: el formulario completo termina en WhatsApp @movil", async ({
   page.on("response", (r) => { if (r.status() >= 400) pedidos.push(`${r.status()} ${r.url()}`); });
 
   await abrir(page, SITIO);
-  await expect(page).toHaveURL(`${SITIO}formulario/`);
+  await expect(page).toHaveURL(`${SITIO}inicio/`);
   await page.getByRole("button", { name: "Comenzar mi propuesta" }).click();
   await contestarTodo(page, "La Casona");
   await expect(page.getByText("Solo tendrás que tocar enviar.")).toBeVisible();
@@ -69,9 +70,9 @@ test("GitHub Pages: lo que no cabe en un mensaje va en varios, sin cortar nada",
 test("GitHub Pages: el aviso de privacidad dice lo que pasa en esta versión", async ({ page }) => {
   await abrir(page, SITIO);
   await page.getByRole("link", { name: "Aviso de privacidad" }).click();
-  await expect(page).toHaveURL(`${SITIO}formulario/privacidad/`);
+  await expect(page).toHaveURL(`${SITIO}inicio/privacidad/`);
   await expect(page.getByText("Este sitio no guarda tus respuestas en ningún servidor")).toBeVisible();
   await sinDesborde(page);
   await page.getByRole("link", { name: "Volver al inicio" }).click();
-  await expect(page).toHaveURL(`${SITIO}formulario/`);
+  await expect(page).toHaveURL(`${SITIO}inicio/`);
 });

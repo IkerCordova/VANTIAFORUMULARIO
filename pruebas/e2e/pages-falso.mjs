@@ -15,7 +15,7 @@ createServer(async (req, res) => {
   if (!ruta.startsWith(base)) return res.writeHead(404).end();
   let archivo = ruta.slice(base.length);
   if (!archivo || archivo.endsWith("/")) archivo += "index.html";
-  if (!/^(index\.html|formulario\/)/.test(archivo)) return res.writeHead(404).end();
+  if (!/^(index\.html|inicio\/)/.test(archivo)) return res.writeHead(404).end();
   try {
     const datos = await readFile(join(raiz, archivo));
     res.writeHead(200, { "Content-Type": TIPOS[extname(archivo)] ?? "application/octet-stream" }).end(datos);
